@@ -21,8 +21,8 @@ git clone https://github.com/XinOrigin/vec-t123-notebooks-cn.git
 cd vec-t123-notebooks-cn
 pip install -e ".[dev]"
 
-# Optional: include official offline panel scores via aristoteleo/vec_baselines
-pip install git+https://github.com/aristoteleo/vec_baselines.git
+# Optional: include official offline panel scores via aristoteleo/veckit
+pip install git+https://github.com/aristoteleo/veckit.git
 
 # Re-execute all 3 notebooks and verify embedded outputs
 python scripts/build_and_execute_notebooks.py
