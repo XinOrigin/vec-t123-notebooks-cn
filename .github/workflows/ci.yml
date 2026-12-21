@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUTF8: "1"
+  MPLBACKEND: Agg
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install package with notebook execution dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]" "ruff>=0.8.0"
+      - name: Ruff lint
+        run: python -m ruff check .
+      - name: Python syntax check
+        run: python -m compileall -q vec_nb_helpers.py tests
+      - name: Notebook and contract documentation check
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          expected = [
+              "01_t1_temporal_extrapolation.ipynb",
+              "02_t2_spatial_3d_morphogenesis.ipynb",
+              "03_t3_perturbation_knockout_delta.ipynb",
+          ]
+          for name in expected:
+              assert (Path("notebooks") / name).is_file(), f"Missing notebook: {name}"
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert "spatial_3D" in readme
+          PY
+      - name: Run helper tests and execute all notebooks
+        run: python -m pytest -q

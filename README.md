@@ -19,7 +19,7 @@ Many community notebooks cover Task 1 or Task 2 on synthetic data only, while **
 ```bash
 git clone https://github.com/XinOrigin/vec-t123-notebooks-cn.git
 cd vec-t123-notebooks-cn
-pip install -e ".[notebook]"
+pip install -e ".[dev]"
 
 # Optional: include official offline panel scores via aristoteleo/vec_baselines
 pip install git+https://github.com/aristoteleo/vec_baselines.git
@@ -32,4 +32,5 @@ pytest -v
 ## Scope & Disclaimer / 适用范围说明
 
 - Notebooks automatically use official `veckit/data/sample_*.h5ad` files when a local `veckit` checkout is adjacent, and cleanly fall back to `synthetic_offline` fixtures when run standalone (e.g., Colab or CI).
-- Scores computed here are **local diagnostics on public sample/synthetic holdouts** and do not substitute for private validation/test board evaluation.
+- Scores computed here are **local diagnostics on public sample/synthetic holdouts** and do not substitute for private validation/test board evaluation. `vec_nb_helpers.detect_expression_scale` inspects sparse `.X.data` directly without densifying 32,285-gene matrices.
+- Supported by the **StepFun `StepThesis` Frontier AI4S Research Program**.

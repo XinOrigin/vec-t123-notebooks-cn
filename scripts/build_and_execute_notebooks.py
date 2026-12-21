@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-import sys
 from pathlib import Path
 
 import nbformat as nbf
@@ -37,10 +35,13 @@ def build_t1_notebook() -> nbf.NotebookNode:
         ),
         _code(
             """
-import json, sys, tempfile
+import json
+import sys
+import tempfile
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 for candidate in (Path.cwd(), Path.cwd().parent):
     if (candidate / "vec_nb_helpers.py").is_file() and str(candidate) not in sys.path:
@@ -170,10 +171,13 @@ In Task 2 (Heart E9.25 → E9.5 extrapolation & Whole-Embryo interpolation), eva
         ),
         _code(
             """
-import json, sys, tempfile
+import json
+import sys
+import tempfile
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 for candidate in (Path.cwd(), Path.cwd().parent):
     if (candidate / "vec_nb_helpers.py").is_file() and str(candidate) not in sys.path:
@@ -279,10 +283,13 @@ Task 3 requires predicting both **transcriptional shift** and **3D morphogenesis
         ),
         _code(
             """
-import json, sys, tempfile
+import json
+import sys
+import tempfile
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 for candidate in (Path.cwd(), Path.cwd().parent):
     if (candidate / "vec_nb_helpers.py").is_file() and str(candidate) not in sys.path:
